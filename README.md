@@ -1,3 +1,5 @@
+## ✨✨✨感谢93法系技术工作室和不愿署名的B姓网友大力协助。✨✨✨
+
 # NAC Unchained · 国行适配版
 
 ![Firmware](https://img.shields.io/badge/Firmware-41.03.09.42-blue)
