@@ -49,7 +49,7 @@
 | 固件版本 | `41.03.09.42` |
 | 固件区域 | 国行（CN） |
 | 仪表类型 | Visteon / CIROCCO |
-| 操作权限 | Root |
+| 操作权限 | 已取得目标车机的 Root Shell 访问权限 |
 
 > [!WARNING]
 > 本项目仅针对国行 `41.03.09.42` 固件进行适配，其他固件版本未经验证，请勿直接部署。
@@ -59,6 +59,11 @@
 **[点击下载一键部署包 nac_cn_export_deployable.tar.gz](https://github.com/liyujie880817-svg/cn-nac41.03.09.42/raw/refs/heads/main/nac_cn_export_deployable.tar.gz)**
 
 ## 🚀 安装教程
+
+> [!IMPORTANT]
+> **安装前提**：请先自行取得目标车机的 Root Shell 访问权限，确认可以在车机上以 root 身份执行命令后，再开始部署。
+>
+> 参考项目：[ludwig-v/open-my-nac](https://github.com/ludwig-v/open-my-nac)
 
 ### 第一步：上传并解压
 
