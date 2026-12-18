@@ -26,6 +26,7 @@
 
 ### 02 · 无线 CarPlay
 
+- **[cnnac4-v1.3-carplay](https://github.com/liyujie880817-svg/cn-nac41.03.09.42/releases/tag/cnnac4-v1.3-carplay)** 修复了使用无线 CarPlay 时，接到来电会导致 CarPlay 连接中断的问题。
 - 支持无线连接 Apple CarPlay
 - 修复无线 CarPlay 声音问题
 - 针对国行 `libiap.so` 进行适配
@@ -88,10 +89,10 @@ CARPLAY_PICTURE="sx=160 sy=0 sw=520 sh=480"
 
 ## 📦 下载
 
-[cnnac4-v1.3-eta](https://github.com/liyujie880817-svg/cn-nac41.03.09.42/releases/tag/cnnac4-v1.3-eta) 提供两种格式，任选其一下载。
+[cnnac4-v1.3-carplay](https://github.com/liyujie880817-svg/cn-nac41.03.09.42/releases/tag/cnnac4-v1.3-carplay) 提供两种格式，任选其一下载。
 
-- [nac_cn_export_v1.3_deployable_eta.tar.gz](https://github.com/liyujie880817-svg/cn-nac41.03.09.42/releases/download/cnnac4-v1.3-eta/nac_cn_export_v1.3_deployable_eta.tar.gz)
-- [nac_cn_export_v1.3_deployable_eta.zip](https://github.com/liyujie880817-svg/cn-nac41.03.09.42/releases/download/cnnac4-v1.3-eta/nac_cn_export_v1.3_deployable_eta.zip)
+- [nac_cn_02_05_06_v1.3_export_phone.tar.gz](https://github.com/liyujie880817-svg/cn-nac41.03.09.42/releases/download/cnnac4-v1.3-carplay/nac_cn_02_05_06_v1.3_export_phone.tar.gz)
+- [nac_cn_02_05_06_v1.3_export_phone.zip](https://github.com/liyujie880817-svg/cn-nac41.03.09.42/releases/download/cnnac4-v1.3-carplay/nac_cn_02_05_06_v1.3_export_phone.zip)
 
 ## 🚀 安装教程
 
@@ -104,18 +105,18 @@ CARPLAY_PICTURE="sx=160 sy=0 sw=520 sh=480"
 
 **TAR.GZ 格式**
 
-将 `nac_cn_export_v1.3_deployable_eta.tar.gz` 上传至目标车机的 `/var/temp/` 目录。
+将 `nac_cn_02_05_06_v1.3_export_phone.tar.gz` 上传至目标车机的 `/var/temp/` 目录。
 
 在车机终端执行以下命令：
 
 ```sh
 mkdir -p /var/temp/nac_cn_export
-tar -xzf /var/temp/nac_cn_export_v1.3_deployable_eta.tar.gz -C /var/temp/nac_cn_export
+tar -xzf /var/temp/nac_cn_02_05_06_v1.3_export_phone.tar.gz -C /var/temp/nac_cn_export
 ```
 
 **ZIP 格式**
 
-在电脑上解压后，将 `nac_cn_export_v1.3_deployable/` 文件夹内的全部内容上传至车机的 `/var/temp/nac_cn_export/` 目录。请确认部署脚本的路径为 `/var/temp/nac_cn_export/deploy_to_new_nac.sh`。
+在电脑上解压后，将 `nac_cn_02_05_06_v1.3_export_phone/` 文件夹内的全部内容上传至车机的 `/var/temp/nac_cn_export/` 目录。请确认部署脚本的路径为 `/var/temp/nac_cn_export/deploy_02_05_06_cn.sh`。
 
 ### 第二步：配置仪表型号
 
@@ -160,7 +161,7 @@ SRC_FULL=0,80,800,396
 
 ```sh
 cd /var/temp/nac_cn_export
-sh deploy_to_new_nac.sh
+sh deploy_02_05_06_cn.sh
 ```
 
 部署脚本会自动校验固件关键文件的 MD5 值，校验通过后安装相关功能模块。
@@ -168,7 +169,7 @@ sh deploy_to_new_nac.sh
 当终端出现以下提示时，表示部署完成：
 
 ```text
-=== DEPLOY COMPLETE ===
+=== 02 + 05 + 06 DEPLOYED ===
 ```
 
 如果出现 MD5 校验失败，请停止操作并检查固件版本，切勿强行跳过校验。
@@ -188,7 +189,7 @@ DBUS_SYSTEM_BUS_ADDRESS=unix:path=/run/dbus/system_bus_socket /usr/bin/nsm-reboo
 
 ```text
 nac_cn_export/
-├── deploy_to_new_nac.sh          # 一键部署脚本
+├── deploy_02_05_06_cn.sh          # 一键部署脚本
 ├── README.md                     # 部署说明
 └── rootfs_mirror/
     ├── etc/
