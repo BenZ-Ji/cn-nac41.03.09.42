@@ -26,7 +26,8 @@
 
 ### 02 · 无线 CarPlay
 
-- **[cnnac4-v1.3-carplay](https://github.com/liyujie880817-svg/cn-nac41.03.09.42/releases/tag/cnnac4-v1.3-carplay)** 修复了使用无线 CarPlay 时，接到来电会导致 CarPlay 连接中断的问题。
+- **[cnnac4-carplay](https://github.com/liyujie880817-svg/cn-nac41.03.09.42/releases/tag/cnnac4-carplay)** **v2 已彻底解决无线 CarPlay 在接听电话或使用 Siri 时断开连接的问题。**
+- 本版集成了基于 `fdk-aac 2.0.3` 的 AAC-ELD 编码器，音乐和导航语音仍通过车机播放。
 - 支持无线连接 Apple CarPlay
 - 修复无线 CarPlay 声音问题
 - 针对国行 `libiap.so` 进行适配
@@ -89,10 +90,10 @@ CARPLAY_PICTURE="sx=160 sy=0 sw=520 sh=480"
 
 ## 📦 下载
 
-[cnnac4-v1.3-carplay](https://github.com/liyujie880817-svg/cn-nac41.03.09.42/releases/tag/cnnac4-v1.3-carplay) 提供两种格式，任选其一下载。
+[cnnac4-carplay](https://github.com/liyujie880817-svg/cn-nac41.03.09.42/releases/tag/cnnac4-carplay) 提供两种格式，任选其一下载。
 
-- [nac_cn_02_05_06_v1.3_export_phone.tar.gz](https://github.com/liyujie880817-svg/cn-nac41.03.09.42/releases/download/cnnac4-v1.3-carplay/nac_cn_02_05_06_v1.3_export_phone.tar.gz)
-- [nac_cn_02_05_06_v1.3_export_phone.zip](https://github.com/liyujie880817-svg/cn-nac41.03.09.42/releases/download/cnnac4-v1.3-carplay/nac_cn_02_05_06_v1.3_export_phone.zip)
+- [nac_cn_02_05_06_v2_export.tar.gz](https://github.com/liyujie880817-svg/cn-nac41.03.09.42/releases/download/cnnac4-carplay/nac_cn_02_05_06_v2_export.tar.gz)
+- [nac_cn_02_05_06_v2_export.zip](https://github.com/liyujie880817-svg/cn-nac41.03.09.42/releases/download/cnnac4-carplay/nac_cn_02_05_06_v2_export.zip)
 
 ## 🚀 安装教程
 
@@ -105,18 +106,19 @@ CARPLAY_PICTURE="sx=160 sy=0 sw=520 sh=480"
 
 **TAR.GZ 格式**
 
-将 `nac_cn_02_05_06_v1.3_export_phone.tar.gz` 上传至目标车机的 `/var/temp/` 目录。
+将 `nac_cn_02_05_06_v2_export.tar.gz` 上传至目标车机的 `/var/temp/` 目录。
 
 在车机终端执行以下命令：
 
 ```sh
-mkdir -p /var/temp/nac_cn_export
-tar -xzf /var/temp/nac_cn_02_05_06_v1.3_export_phone.tar.gz -C /var/temp/nac_cn_export
+tar -xzf /var/temp/nac_cn_02_05_06_v2_export.tar.gz -C /var/temp/
 ```
 
 **ZIP 格式**
 
-在电脑上解压后，将 `nac_cn_02_05_06_v1.3_export_phone/` 文件夹内的全部内容上传至车机的 `/var/temp/nac_cn_export/` 目录。请确认部署脚本的路径为 `/var/temp/nac_cn_export/deploy_02_05_06_cn.sh`。
+在电脑上解压后，将整个 `nac_cn_02_05_06_v2_export` 文件夹上传至车机的 `/var/temp/` 目录。
+
+无论使用哪种格式，部署脚本的完整路径均为 `/var/temp/nac_cn_02_05_06_v2_export/deploy_02_05_06_cn.sh`。
 
 ### 第二步：配置仪表型号
 
@@ -126,7 +128,7 @@ tar -xzf /var/temp/nac_cn_02_05_06_v1.3_export_phone.tar.gz -C /var/temp/nac_cn_
 配置文件路径：
 
 ```text
-/var/temp/nac_cn_export/rootfs_mirror/opt/nac-unchained/features/06-aa-cluster-map/config
+/var/temp/nac_cn_02_05_06_v2_export/rootfs_mirror/opt/nac-unchained/features/06-aa-cluster-map/config
 ```
 
 根据实际仪表型号，修改 `FULL_HEIGHT` 和 `SRC_FULL` 两项参数。
@@ -160,7 +162,7 @@ SRC_FULL=0,80,800,396
 使用 Root 权限在目标车机执行：
 
 ```sh
-cd /var/temp/nac_cn_export
+cd /var/temp/nac_cn_02_05_06_v2_export
 sh deploy_02_05_06_cn.sh
 ```
 
@@ -188,8 +190,9 @@ DBUS_SYSTEM_BUS_ADDRESS=unix:path=/run/dbus/system_bus_socket /usr/bin/nsm-reboo
 ## 📁 部署包目录结构
 
 ```text
-nac_cn_export/
+nac_cn_02_05_06_v2_export/
 ├── deploy_02_05_06_cn.sh          # 一键部署脚本
+├── _framework/
 ├── README.md                     # 部署说明
 └── rootfs_mirror/
     ├── etc/
