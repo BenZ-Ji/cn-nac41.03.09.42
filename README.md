@@ -42,6 +42,36 @@
 - 提供 Visteon 和 CIROCCO 两种仪表配置
 - 支持 Visteon 480 全高地图显示
 - 断开 CarPlay 后自动恢复原厂高德地图
+- **仪表显示 ETA（预计到达时间）**
+- **支持自定义 CarPlay 地图画面裁剪区域**
+
+### 🆕 ETA 显示配置（v1.3-eta）
+
+从 `v1.3-eta` 起，导航时可在仪表盘上查看预计到达时间（ETA）。
+
+如果 ETA 显示不全或被仪表遮挡，可调整 CarPlay 地图画面的裁剪范围。修改前请先备份配置文件。
+
+在已部署的车机上打开以下文件：
+
+```text
+/opt/nac-unchained/features/06-aa-cluster-map/config
+```
+
+找到以 `CARPLAY_PICTURE=` 开头的行，按实际显示效果调整参数。参考配置如下：
+
+```ini
+CARPLAY_PICTURE="sx=160 sy=0 sw=520 sh=480"
+```
+
+| 参数 | 参考值 | 含义 |
+| --- | ---: | --- |
+| `sx` | 160 | 裁剪区域的水平起始坐标 |
+| `sy` | 0 | 裁剪区域的垂直起始坐标 |
+| `sw` | 520 | 裁剪区域的宽度 |
+| `sh` | 480 | 裁剪区域的高度 |
+
+> [!IMPORTANT]
+> 这些参数会影响整个 CarPlay 地图画面，无法单独移动 ETA 文字。调整后请检查地图和导航信息是否显示完整。
 
 ## 📋 适用范围
 
@@ -58,7 +88,10 @@
 
 ## 📦 下载
 
-**[点击下载一键部署包 nac_cn_export_deployable.tar.gz](https://github.com/liyujie880817-svg/cn-nac41.03.09.42/raw/refs/heads/main/nac_cn_export_deployable.tar.gz)**
+[cnnac4-v1.3-eta](https://github.com/liyujie880817-svg/cn-nac41.03.09.42/releases/tag/cnnac4-v1.3-eta) 提供两种格式，任选其一下载。
+
+- [nac_cn_export_v1.3_deployable_eta.tar.gz](https://github.com/liyujie880817-svg/cn-nac41.03.09.42/releases/download/cnnac4-v1.3-eta/nac_cn_export_v1.3_deployable_eta.tar.gz)
+- [nac_cn_export_v1.3_deployable_eta.zip](https://github.com/liyujie880817-svg/cn-nac41.03.09.42/releases/download/cnnac4-v1.3-eta/nac_cn_export_v1.3_deployable_eta.zip)
 
 ## 🚀 安装教程
 
@@ -69,14 +102,20 @@
 
 ### 第一步：上传并解压
 
-将 `nac_cn_export_deployable.tar.gz` 上传至目标车机的 `/var/temp/` 目录。
+**TAR.GZ 格式**
+
+将 `nac_cn_export_v1.3_deployable_eta.tar.gz` 上传至目标车机的 `/var/temp/` 目录。
 
 在车机终端执行以下命令：
 
 ```sh
 mkdir -p /var/temp/nac_cn_export
-tar -xzf /var/temp/nac_cn_export_deployable.tar.gz -C /var/temp/nac_cn_export
+tar -xzf /var/temp/nac_cn_export_v1.3_deployable_eta.tar.gz -C /var/temp/nac_cn_export
 ```
+
+**ZIP 格式**
+
+在电脑上解压后，将 `nac_cn_export_v1.3_deployable/` 文件夹内的全部内容上传至车机的 `/var/temp/nac_cn_export/` 目录。请确认部署脚本的路径为 `/var/temp/nac_cn_export/deploy_to_new_nac.sh`。
 
 ### 第二步：配置仪表型号
 
